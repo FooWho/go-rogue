@@ -19,6 +19,9 @@ type Set[T any] struct {
 	dense   []T
 }
 
+// Interface Guard
+var _ Store = (*Set[any])(nil)
+
 // New creates a Sparse Set for holding components of type T. A sparse set
 // has three underlying slices, sparse, denseID, and dense. The first slice,
 // sparse, has length and capacity of initialCap. The other two, denseID and
@@ -129,9 +132,6 @@ func (s *Set[T]) Clear() {
 	for _, e := range s.denseID {
 		s.sparse[e.Index()] = -1
 	}
-	clear(s.dense)
-	s.dense = s.dense[:0]
-	s.denseID = s.denseID[:0]
 }
 
 // Len returns the number of components contained in this set.
