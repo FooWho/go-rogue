@@ -59,5 +59,5 @@ func (p *EntityPool) Free(e Entity) {
 // false otherwise.
 func (p *EntityPool) IsAlive(e Entity) bool {
 	idx := int(e.Index())
-	return e != NullEntity && idx < len(p.generations) && p.generations[idx] == e.Generation()
+	return e.IsValid() && idx < len(p.generations) && p.generations[idx] == e.Generation()
 }
