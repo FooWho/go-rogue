@@ -62,7 +62,6 @@ type World struct {
 	Names            *sparseset.Set[string]
 	PlayerControlled *sparseset.Set[PlayerControlled]
 	Viewsheds        *sparseset.Set[Viewshed]
-	Destroyed        *sparseset.Set[Destroyed]
 
 	Messages []string
 }
@@ -79,7 +78,6 @@ func NewWorld() *World {
 		Names:            sparseset.New[string](256),
 		PlayerControlled: sparseset.New[PlayerControlled](64),
 		Viewsheds:        sparseset.New[Viewshed](64),
-		Destroyed:        sparseset.New[Destroyed](64),
 	}
 
 	w.stores = []sparseset.Store{
@@ -89,7 +87,6 @@ func NewWorld() *World {
 		w.Names,
 		w.PlayerControlled,
 		w.Viewsheds,
-		w.Destroyed,
 	}
 	return w
 }
