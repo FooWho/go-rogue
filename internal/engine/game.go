@@ -144,9 +144,9 @@ func (g *Game) PlayerVisionTint() (VisionTint, bool) {
 
 	if v := g.world.Viewsheds.Get(g.player); v != nil {
 		return v.VisionTint, true
-	} else {
-		return VisionTint{}, false
 	}
+
+	return VisionTint{}, false
 }
 
 // Input is an interface to read player intention. This interface is used
