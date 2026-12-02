@@ -132,6 +132,9 @@ func (s *Set[T]) Clear() {
 	for _, e := range s.denseID {
 		s.sparse[e.Index()] = -1
 	}
+	clear(s.dense)
+	s.dense = s.dense[:0]
+	s.denseID = s.denseID[:0]
 }
 
 // Len returns the number of components contained in this set.

@@ -1,5 +1,7 @@
 package engine
 
+import "fmt"
+
 // Canonical tile archetypes
 //
 // These prototypes represent the immutable base definition for each tile type.
@@ -137,10 +139,13 @@ var allTiles = []*Tile{
 
 // BindTileSpriteIDs maps human-readable sprite names to the renderer's
 // integer IDs.
-func BindTileSpriteIDs(nameToID map[string]uint) {
+func bindTileSpriteIDs(nameToID map[string]uint) error {
 	for _, t := range allTiles {
 		if id, ok := nameToID[t.SpriteName]; ok {
 			t.SpriteID = id
+		} else {
+			return fmt.Errorf("missing sprite for tile %s", t.SpriteName)
 		}
 	}
+	return nil
 }

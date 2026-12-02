@@ -77,6 +77,10 @@ func NewGame(
 		roomConfiguration: roomsConfig,
 		input:             input,
 	}
+	err := bindTileSpriteIDs(namesToIDs)
+	if err != nil {
+		return nil, err
+	}
 	world.Positions.Insert(
 		game.player,
 		Position(game.gameMap.rooms[0].Center()),

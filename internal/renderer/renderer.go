@@ -8,9 +8,9 @@ import (
 	_ "image/png"
 	"math"
 
+	"github.com/hajimehoshi/ebiten/v2"
 	"github.com/stemstation/go-rogue/assets"
 	"github.com/stemstation/go-rogue/internal/engine"
-	"github.com/hajimehoshi/ebiten/v2"
 )
 
 // spriteConfig defines the raw asset configuration parsed from assets.json.
@@ -69,7 +69,7 @@ func NewRenderer(
 	if err != nil {
 		return nil, nil, err
 	}
-	engine.BindTileSpriteIDs(namesToIDs)
+
 	ebiten.SetWindowSize(1280, 800)
 	ebiten.SetWindowTitle("Go Rogue!")
 	return &Renderer{
