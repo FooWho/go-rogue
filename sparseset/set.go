@@ -124,10 +124,10 @@ func (s *Set[T]) Remove(e Entity) {
 	s.sparse[idx] = -1
 }
 
-// Clear removes all components from this set. It does retain the allocated
-// memory to prevent the need to garbage collect the slice or to reallocate
-// the slice in the future. Any components it contains are nulled out so that
-// they can be garbage collected.
+// Clear removes all components from the set while retaining the underlying
+// slice capacities for reuse. Any element values stored in the set are zeroed
+// so that heap objects referenced by T can be garbage collected. There is
+// no need to call clear() for s.denseID, since it doesn't hold any pointers.
 func (s *Set[T]) Clear() {
 	for _, e := range s.denseID {
 		s.sparse[e.Index()] = -1
