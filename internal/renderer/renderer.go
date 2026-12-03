@@ -91,9 +91,9 @@ func NewRenderer(
 // [engine.Renderable] entities on top of the map.
 func (r *Renderer) Draw(screen *ebiten.Image, gameEngine *engine.Game) {
 	op := &ebiten.DrawImageOptions{}
-	visibleTint := engine.TintDaylight
+	visionTint := engine.TintDaylight
 	if vs, ok := gameEngine.PlayerVisionTint(); ok {
-		visibleTint = vs
+		visionTint = vs
 	}
 
 	tileWidth := float64(r.tileWidth)
@@ -117,10 +117,10 @@ func (r *Renderer) Draw(screen *ebiten.Image, gameEngine *engine.Game) {
 				op.ColorScale = visual.ColorScale
 				if tileState.Visible {
 					op.ColorScale.Scale(
-						visibleTint[0],
-						visibleTint[1],
-						visibleTint[2],
-						visibleTint[3],
+						visionTint[0],
+						visionTint[1],
+						visionTint[2],
+						visionTint[3],
 					)
 				} else {
 					op.ColorScale.Scale(
