@@ -33,7 +33,7 @@ func TestBindTileSpriteIDs(t *testing.T) {
 			nameToID:  validMap(),
 			wantErr:   false,
 			checkTile: wallTL,
-			wantID:    101, // wallTL is index 1 in allTiles -> 1 + 100
+			wantID:    101,
 		},
 		{
 			name:     "returns error when a tile sprite name is missing",
